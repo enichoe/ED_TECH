@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ED TECH: soporte técnico, desarrollo web, redes, producción audiovisual, diseño gráfico y consultoría tecnológica.">
+  <meta name="keywords" content="ED TECH, soporte técnico, desarrollo web, redes, diseño gráfico, producción audiovisual, consultoría tecnológica">
+  <meta name="author" content="ED TECH">
+  <meta name="theme-color" content="#071B4A">
+  <meta property="og:title" content="ED TECH | Soluciones Tecnológicas Digitales">
+  <meta property="og:description" content="Impulsamos la transformación digital de tu empresa.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/ed-tech-logo.png">
+  <meta property="og:locale" content="es_PE">
+  <title>ED TECH | Soluciones Tecnológicas Digitales</title>
+  <link rel="icon" href="assets/ed-tech-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a href="#inicio" class="brand" aria-label="ED TECH - Inicio">
+        <img src="assets/ed-tech-logo.png" alt="Logotipo de ED TECH">
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#clientes">Clientes</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">☀</button>
+        <a class="btn btn-small btn-primary" href="#contacto">Solicitar servicio</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="inicio">
+      <canvas id="particlesCanvas" aria-hidden="true"></canvas>
+      <div class="grid-overlay"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span></span> Soluciones tecnológicas digitales</div>
+          <h1>Impulsamos la <span class="gradient-text">transformación digital</span> de tu empresa</h1>
+          <p>Soluciones profesionales en soporte técnico, desarrollo web, redes de comunicación, producción audiovisual y diseño gráfico.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary magnetic" href="#contacto">Solicitar cotización</a>
+            <a class="btn btn-ghost magnetic" href="#servicios">Ver servicios</a>
+            <a class="btn btn-link" href="#contacto">Agenda una reunión <span>↗</span></a>
+          </div>
+          <div class="trust-row">
+            <div><strong>24/7</strong><span>Soporte</span></div>
+            <div><strong>98%</strong><span>Satisfacción</span></div>
+            <div><strong>+500</strong><span>Proyectos</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="tech-sphere" data-parallax="0.08">
+            <div class="sphere-ring ring-a"></div>
+            <div class="sphere-ring ring-b"></div>
+            <div class="sphere-ring ring-c"></div>
+            <div class="sphere-core">ED</div>
+            <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span>
+            <span class="node n4"></span><span class="node n5"></span><span class="node n6"></span>
+          </div>
+          <div class="floating-card card-security" data-parallax="0.13">
+            <span>◈</span><div><small>Infraestructura</small><strong>Protegida</strong></div>
+          </div>
+          <div class="floating-card card-cloud" data-parallax="0.18">
+            <span>☁</span><div><small>Servicios</small><strong>Conectados</strong></div>
+          </div>
+          <div class="floating-card card-performance" data-parallax="0.11">
+            <small>Rendimiento</small><strong>99.9%</strong><div class="mini-chart"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>SOPORTE TÉCNICO</span><i></i><span>DESARROLLO WEB</span><i></i><span>REDES</span><i></i><span>AUDIOVISUAL</span><i></i><span>DISEÑO GRÁFICO</span><i></i><span>CONSULTORÍA</span><i></i>
+          <span>SOPORTE TÉCNICO</span><i></i><span>DESARROLLO WEB</span><i></i><span>REDES</span><i></i><span>AUDIOVISUAL</span><i></i><span>DISEÑO GRÁFICO</span><i></i><span>CONSULTORÍA</span><i></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="servicios">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Lo que hacemos</span>
+          <h2>Soluciones que convierten tecnología en <span class="gradient-text">resultados</span></h2>
+          <p>Integramos estrategia, diseño, infraestructura y soporte para que tu negocio avance con seguridad.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal tilt">
+            <div class="service-icon">🛠</div><span class="service-number">01</span>
+            <h3>Soporte Técnico</h3><p>Mantenimiento preventivo y correctivo, optimización, diagnóstico y asistencia remota o presencial.</p>
+            <a href="#contacto">Solicitar servicio →</a>
+          </article>
+          <article class="service-card reveal tilt">
+            <div class="service-icon">⌨</div><span class="service-number">02</span>
+            <h3>Desarrollo Web</h3><p>Sitios corporativos, landing pages, tiendas virtuales y plataformas web enfocadas en conversión.</p>
+            <a href="#contacto">Crear mi proyecto →</a>
+          </article>
+          <article class="service-card reveal tilt">
+            <div class="service-icon">◉</div><span class="service-number">03</span>
+            <h3>Diseño de Redes</h3><p>Planificación, cableado estructurado, WiFi, seguridad, configuración y documentación técnica.</p>
+            <a href="#contacto">Evaluar mi red →</a>
+          </article>
+          <article class="service-card reveal tilt">
+            <div class="service-icon">▶</div><span class="service-number">04</span>
+            <h3>Producción Audiovisual</h3><p>Contenido corporativo, fotografía, edición de video, cobertura y piezas para redes sociales.</p>
+            <a href="#contacto">Producir contenido →</a>
+          </article>
+          <article class="service-card reveal tilt">
+            <div class="service-icon">✦</div><span class="service-number">05</span>
+            <h3>Diseño Gráfico</h3><p>Identidad visual, branding, piezas publicitarias, presentaciones y contenido digital profesional.</p>
+            <a href="#contacto">Diseñar mi marca →</a>
+          </article>
+          <article class="service-card reveal tilt">
+            <div class="service-icon">◇</div><span class="service-number">06</span>
+            <h3>Consultoría Tecnológica</h3><p>Diagnóstico, automatización, mejora de procesos y hoja de ruta para transformación digital.</p>
+            <a href="#contacto">Solicitar asesoría →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats section">
+      <div class="container stats-grid reveal">
+        <div><strong class="counter" data-target="500">0</strong><span>Proyectos realizados</span></div>
+        <div><strong class="counter" data-target="98">0</strong><em>%</em><span>Satisfacción</span></div>
+        <div><strong>24/7</strong><span>Soporte disponible</span></div>
+        <div><strong class="counter" data-target="100">0</strong><em>%</em><span>Soluciones personalizadas</span></div>
+        <div><strong>Local + Global</strong><span>Alcance de atención</span></div>
+      </div>
+    </section>
+
+    <section class="section about" id="nosotros">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <div class="about-panel">
+            <img src="assets/ed-tech-logo.png" alt="ED TECH soluciones tecnológicas" loading="lazy">
+            <div class="circuit-lines"></div>
+          </div>
+        </div>
+        <div class="about-copy reveal">
+          <span class="section-kicker">Sobre ED TECH</span>
+          <h2>Tecnología con visión, método y <span class="gradient-text">propósito</span></h2>
+          <p>ED TECH nace para acercar soluciones tecnológicas profesionales a empresas que buscan crecer, modernizarse y competir en un entorno cada vez más digital.</p>
+          <div class="about-tabs" role="tablist">
+            <button class="tab-btn active" data-tab="historia">Historia</button>
+            <button class="tab-btn" data-tab="mision">Misión</button>
+            <button class="tab-btn" data-tab="vision">Visión</button>
+            <button class="tab-btn" data-tab="valores">Valores</button>
+          </div>
+          <div class="tab-content active" id="historia">Integramos desarrollo, infraestructura, soporte y comunicación visual en una sola propuesta de valor.</div>
+          <div class="tab-content" id="mision">Ayudar a nuestros clientes a convertir la tecnología en una ventaja competitiva real.</div>
+          <div class="tab-content" id="vision">Ser una empresa tecnológica referente por innovación, confianza y calidad de servicio.</div>
+          <div class="tab-content" id="valores">Innovación, responsabilidad, transparencia, seguridad, creatividad y orientación al cliente.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section benefits">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Por qué elegirnos</span>
+          <h2>Un socio tecnológico para cada etapa de tu crecimiento</h2>
+        </div>
+        <div class="benefits-grid">
+          <div class="benefit reveal"><span>⚡</span><h3>Respuesta rápida</h3><p>Atención ágil y seguimiento continuo.</p></div>
+          <div class="benefit reveal"><span>✓</span><h3>Especialistas</h3><p>Conocimiento técnico aplicado a cada proyecto.</p></div>
+          <div class="benefit reveal"><span>◫</span><h3>Tecnología moderna</h3><p>Soluciones actuales, escalables y eficientes.</p></div>
+          <div class="benefit reveal"><span>◎</span><h3>Atención personalizada</h3><p>Propuestas según tus objetivos reales.</p></div>
+          <div class="benefit reveal"><span>◆</span><h3>Garantía</h3><p>Compromiso con la calidad del servicio.</p></div>
+          <div class="benefit reveal"><span>▣</span><h3>Seguridad</h3><p>Buenas prácticas y protección de información.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section portfolio" id="portafolio">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Portafolio</span>
+          <h2>Proyectos creados para <span class="gradient-text">destacar</span></h2>
+        </div>
+        <div class="portfolio-filters reveal">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="web">Web</button>
+          <button class="filter-btn" data-filter="branding">Branding</button>
+          <button class="filter-btn" data-filter="redes">Redes</button>
+          <button class="filter-btn" data-filter="audiovisual">Audiovisual</button>
+        </div>
+        <div class="portfolio-grid">
+          <article class="portfolio-item reveal" data-category="web"><div class="project-art web-art"><span>STORECLICK</span></div><div class="project-info"><small>Desarrollo web</small><h3>Plataforma de ventas por WhatsApp</h3></div></article>
+          <article class="portfolio-item reveal" data-category="branding"><div class="project-art brand-art"><span>BRAND SYSTEM</span></div><div class="project-info"><small>Branding</small><h3>Identidad visual corporativa</h3></div></article>
+          <article class="portfolio-item reveal" data-category="redes"><div class="project-art network-art"><span>SMART NETWORK</span></div><div class="project-info"><small>Redes</small><h3>Infraestructura empresarial segura</h3></div></article>
+          <article class="portfolio-item reveal" data-category="audiovisual"><div class="project-art video-art"><span>VISUAL STORY</span></div><div class="project-info"><small>Audiovisual</small><h3>Campaña digital de alto impacto</h3></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Nuestro proceso</span>
+          <h2>De la idea a una solución tecnológica funcional</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-line"></div>
+          <div class="timeline-step reveal"><span>01</span><h3>Diagnóstico</h3><p>Entendemos el problema y los objetivos.</p></div>
+          <div class="timeline-step reveal"><span>02</span><h3>Planeamiento</h3><p>Definimos alcance, tiempos y recursos.</p></div>
+          <div class="timeline-step reveal"><span>03</span><h3>Desarrollo</h3><p>Construimos y validamos la solución.</p></div>
+          <div class="timeline-step reveal"><span>04</span><h3>Implementación</h3><p>Ponemos el proyecto en funcionamiento.</p></div>
+          <div class="timeline-step reveal"><span>05</span><h3>Capacitación</h3><p>Preparamos a tu equipo para aprovecharlo.</p></div>
+          <div class="timeline-step reveal"><span>06</span><h3>Soporte</h3><p>Acompañamos la evolución de tu solución.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials" id="clientes">
+      <div class="container">
+        <div class="section-heading reveal"><span class="section-kicker">Clientes</span><h2>Confianza construida con resultados</h2></div>
+        <div class="testimonial-shell reveal">
+          <button class="slider-btn prev" id="prevTestimonial" aria-label="Anterior">←</button>
+          <div class="testimonial-track" id="testimonialTrack">
+            <article class="testimonial active"><div class="quote">“</div><p>ED TECH mejoró nuestra presencia digital y nos entregó una solución clara, moderna y fácil de administrar.</p><div class="person"><div class="avatar">LM</div><div><strong>Laura Mendoza</strong><span>Gerente comercial</span></div></div><div class="stars">★★★★★</div></article>
+            <article class="testimonial"><div class="quote">“</div><p>La atención fue rápida y profesional. Nuestro equipo volvió a trabajar sin interrupciones y con mejor rendimiento.</p><div class="person"><div class="avatar">CR</div><div><strong>Carlos Ríos</strong><span>Administrador</span></div></div><div class="stars">★★★★★</div></article>
+            <article class="testimonial"><div class="quote">“</div><p>Nos ayudaron a organizar la red, mejorar la seguridad y documentar todo el proyecto de manera profesional.</p><div class="person"><div class="avatar">AP</div><div><strong>Ana Paredes</strong><span>Directora de operaciones</span></div></div><div class="stars">★★★★★</div></article>
+          </div>
+          <button class="slider-btn next" id="nextTestimonial" aria-label="Siguiente">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq-grid">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Preguntas frecuentes</span>
+          <h2>Resolvemos tus dudas antes de empezar</h2>
+          <p>También puedes conversar con nuestro asistente virtual.</p>
+        </div>
+        <div class="accordion reveal">
+          <div class="accordion-item"><button>¿Cómo solicito una cotización?<span>+</span></button><div class="accordion-content"><p>Completa el formulario, usa WhatsApp o conversa con el chatbot. Te contactaremos con una propuesta inicial.</p></div></div>
+          <div class="accordion-item"><button>¿Trabajan con empresas pequeñas?<span>+</span></button><div class="accordion-content"><p>Sí. Adaptamos la solución al tamaño, presupuesto y etapa de crecimiento de cada negocio.</p></div></div>
+          <div class="accordion-item"><button>¿Ofrecen soporte remoto y presencial?<span>+</span></button><div class="accordion-content"><p>Brindamos ambas modalidades según el tipo de incidencia y la ubicación del cliente.</p></div></div>
+          <div class="accordion-item"><button>¿Cuánto demora un proyecto web?<span>+</span></button><div class="accordion-content"><p>Una landing puede tomar entre 5 y 10 días. Un sitio corporativo o plataforma requiere una evaluación previa.</p></div></div>
+          <div class="accordion-item"><button>¿Los servicios tienen garantía?<span>+</span></button><div class="accordion-content"><p>Sí. La garantía y condiciones se detallan en la propuesta o contrato de servicio.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contacto">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <span class="section-kicker">Hablemos</span>
+          <h2>Convierte tu siguiente reto en una <span class="gradient-text">solución</span></h2>
+          <p>Cuéntanos qué necesitas. Nuestro equipo preparará una recomendación y una cotización inicial.</p>
+          <div class="contact-cards">
+            <div><span>✉</span><p><small>Correo</small><strong>contacto@edtech.pe</strong></p></div>
+            <div><span>◉</span><p><small>WhatsApp</small><strong>+51 999 999 999</strong></p></div>
+            <div><span>⌚</span><p><small>Horario</small><strong>Lun - Sáb | 8:00 - 20:00</strong></p></div>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="form-row">
+            <label>Nombre<input type="text" name="nombre" required placeholder="Tu nombre"></label>
+            <label>Empresa<input type="text" name="empresa" placeholder="Nombre de empresa"></label>
+          </div>
+          <div class="form-row">
+            <label>Correo<input type="email" name="correo" required placeholder="correo@empresa.com"></label>
+            <label>Celular<input type="tel" name="celular" required placeholder="+51 999 999 999"></label>
+          </div>
+          <label>Servicio<select name="servicio" required><option value="">Selecciona un servicio</option><option>Soporte Técnico</option><option>Desarrollo Web</option><option>Diseño de Redes</option><option>Producción Audiovisual</option><option>Diseño Gráfico</option><option>Consultoría Tecnológica</option></select></label>
+          <label>Mensaje<textarea name="mensaje" required rows="5" placeholder="Cuéntanos sobre tu proyecto"></textarea></label>
+          <button class="btn btn-primary" type="submit">Enviar solicitud</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><img src="assets/ed-tech-logo.png" alt="ED TECH"><p>Soluciones tecnológicas digitales para empresas que quieren avanzar.</p></div>
+      <div><h4>Servicios</h4><a href="#servicios">Soporte técnico</a><a href="#servicios">Desarrollo web</a><a href="#servicios">Redes</a><a href="#servicios">Diseño y audiovisual</a></div>
+      <div><h4>Enlaces</h4><a href="#nosotros">Nosotros</a><a href="#portafolio">Portafolio</a><a href="#faq">FAQ</a><a href="#contacto">Contacto</a></div>
+      <div><h4>Contacto</h4><p>Lima, Perú</p><p>contacto@edtech.pe</p><p>+51 999 999 999</p><div class="socials"><a href="#">in</a><a href="#">f</a><a href="#">ig</a><a href="#">yt</a></div></div>
+    </div>
+    <div class="footer-bottom container"><span>© 2026 ED TECH. Todos los derechos reservados.</span><span>Privacidad · Términos</span></div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/51999999999?text=Hola%20ED%20TECH,%20deseo%20información" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">◉</a>
+  <button class="back-top" id="backTop" aria-label="Volver arriba">↑</button>
+
+  <section class="chatbot" id="chatbot" aria-label="Asistente virtual ED TECH">
+    <button class="chat-launcher" id="chatLauncher" aria-label="Abrir asistente">
+      <span class="bot-pulse"></span><strong>ED</strong>
+    </button>
+    <div class="chat-window" id="chatWindow">
+      <header class="chat-header">
+        <div class="chat-identity"><div class="bot-avatar">ED</div><div><strong>Asistente ED TECH</strong><span><i></i> En línea</span></div></div>
+        <div class="chat-actions"><button id="chatSound" title="Sonido">🔊</button><button id="chatReset" title="Reiniciar">↻</button><button id="chatMinimize" title="Minimizar">—</button><button id="chatClose" title="Cerrar">×</button></div>
+      </header>
+      <div class="chat-body" id="chatBody">
+        <div class="message bot"><div class="bubble">¡Hola! Soy el asistente virtual de ED TECH. ¿En qué servicio estás interesado?</div><time></time></div>
+      </div>
+      <div class="quick-replies" id="quickReplies">
+        <button>Soporte Técnico</button><button>Desarrollo Web</button><button>Redes</button><button>Cotización</button>
+      </div>
+      <div class="typing" id="typing"><span></span><span></span><span></span><em>Escribiendo...</em></div>
+      <form class="chat-input" id="chatForm">
+        <input id="chatInput" type="text" placeholder="Escribe tu mensaje..." autocomplete="off" aria-label="Mensaje">
+        <button type="submit" aria-label="Enviar">➤</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox"><button id="lightboxClose">×</button><div id="lightboxContent"></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
