@@ -1917,7 +1917,16 @@ html[data-theme="light"] .chat-input input { background: rgba(255,255,255,0.72);
 .portfolio-card:hover { transform: translateY(-6px); border-color: var(--border-hover); box-shadow: var(--shadow-cyan); }
 .portfolio-card-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .port-cat { font-size: 0.68rem; color: var(--cyan); padding: 3px 9px; border-radius: 999px; background: var(--cyan-dim); border: 1px solid var(--border); }
-.port-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+.port-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.port-stack span {
+  font-size: 0.68rem;
+  color: var(--muted);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+.port-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; }
 
 .mockup-stage {
   position: relative;

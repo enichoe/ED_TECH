@@ -196,16 +196,24 @@
       });
     }
 
-    /* ── 5. Portafolio de Proyectos (Visual primero, mínimo texto) ── */
+    /* ── 5. Portafolio de Proyectos (Redirección directa al proyecto real por URL) ── */
     const portfolioGrid = $('#portfolioGrid');
     if (portfolioGrid && PROJECTS) {
       PROJECTS.forEach((proj) => {
         const card = document.createElement('article');
         card.className = 'portfolio-card reveal';
+        const hasUrl = Boolean(proj.url && /^https?:\/\//i.test(proj.url.trim()));
 
-        // Mockup visual Desktop + Móvil
-        const stage = document.createElement('div');
+        // Cabecera visual del proyecto (clicable si tiene URL)
+        const stage = document.createElement(hasUrl ? 'a' : 'div');
         stage.className = `mockup-stage theme-${proj.theme || 'cyan'}`;
+        if (hasUrl) {
+          stage.href = proj.url.trim();
+          stage.target = '_blank';
+          stage.rel = 'noopener noreferrer';
+          stage.setAttribute('aria-label', `Abrir proyecto ${proj.name} en nueva pestaña`);
+          stage.addEventListener('click', () => Analytics && Analytics.track('project_view', { project: proj.name, url: proj.url }));
+        }
 
         const desktop = document.createElement('div');
         desktop.className = 'mock-desktop';
@@ -247,18 +255,38 @@
         const h3 = document.createElement('h3');
         h3.textContent = proj.name;
 
+        const desc = document.createElement('p');
+        desc.className = 'muted-text';
+        desc.textContent = proj.description;
+
+        const stackRow = document.createElement('div');
+        stackRow.className = 'port-stack';
+        (proj.stack || []).forEach((tech) => {
+          const sp = document.createElement('span');
+          sp.className = 'mono';
+          sp.textContent = tech;
+          stackRow.appendChild(sp);
+        });
+
         const actions = document.createElement('div');
         actions.className = 'port-actions';
 
-        const viewBtn = document.createElement('button');
-        viewBtn.type = 'button';
-        viewBtn.className = 'btn btn-small btn-primary';
-        viewBtn.textContent = 'Ver proyecto';
-        viewBtn.addEventListener('click', () => {
-          if (Analytics) Analytics.track('project_view', { project: proj.name });
-          if (EDTECH.setVisitorContext) EDTECH.setVisitorContext(`Proyecto: ${proj.name}`);
-          openProjectModal(proj);
-        });
+        const viewLink = document.createElement('a');
+        viewLink.className = 'btn btn-small btn-primary';
+        viewLink.target = '_blank';
+        viewLink.rel = 'noopener noreferrer';
+        if (hasUrl) {
+          viewLink.href = proj.url.trim();
+          viewLink.textContent = 'Visitar proyecto ↗';
+          viewLink.addEventListener('click', () => {
+            if (Analytics) Analytics.track('project_view', { project: proj.name, url: proj.url });
+            if (EDTECH.setVisitorContext) EDTECH.setVisitorContext(`Proyecto: ${proj.name}`);
+          });
+        } else {
+          viewLink.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hola ED TECH, deseo ver el proyecto "${proj.name}" en vivo o una demo real.`)}`;
+          viewLink.textContent = 'Solicitar link / demo';
+          viewLink.addEventListener('click', () => Analytics && Analytics.track('whatsapp_click', { source: `project_${proj.id}` }));
+        }
 
         const simBtn = document.createElement('button');
         simBtn.type = 'button';
@@ -268,90 +296,10 @@
           EDTECH.prefillContact(proj.serviceName, `Hola, quiero una solución similar al proyecto "${proj.name}".`);
         });
 
-        actions.append(viewBtn, simBtn);
-        body.append(cat, h3, actions);
+        actions.append(viewLink, simBtn);
+        body.append(cat, h3, desc, stackRow, actions);
         card.append(stage, body);
         portfolioGrid.appendChild(card);
-      });
-    }
-
-    function openProjectModal(proj) {
-      openModal((box) => {
-        const k = document.createElement('span');
-        k.className = 'mono section-kicker';
-        k.textContent = proj.category;
-        const h2 = document.createElement('h2');
-        h2.style.margin = '8px 0 8px';
-        h2.textContent = proj.name;
-        const desc = document.createElement('p');
-        desc.className = 'muted-text';
-        desc.textContent = proj.description;
-
-        // Previsualización interactiva Desktop / Celular
-        const vpRow = document.createElement('div');
-        vpRow.style.cssText = 'display:flex;gap:8px;margin:16px 0 12px;';
-        const frame = document.createElement('div');
-        frame.className = 'demo-device-frame vp-desktop';
-
-        const renderPreview = (mode) => {
-          frame.className = `demo-device-frame vp-${mode}`;
-          frame.textContent = '';
-          const bar = document.createElement('div');
-          bar.className = 'demo-browser-bar';
-          bar.append(document.createElement('span'), document.createElement('span'), document.createElement('span'));
-          const canvas = document.createElement('div');
-          canvas.className = 'demo-canvas';
-          const hero = document.createElement('div');
-          hero.className = 'demo-mini-hero';
-          const hh = document.createElement('h4');
-          hh.textContent = proj.previewTitle;
-          hero.appendChild(hh);
-          const cards = document.createElement('div');
-          cards.className = 'demo-mini-cards';
-          proj.previewBlocks.forEach((b) => {
-            const c = document.createElement('div');
-            c.className = 'demo-mini-card';
-            c.textContent = b;
-            cards.appendChild(c);
-          });
-          canvas.append(hero, cards);
-          frame.append(bar, canvas);
-        };
-
-        ['desktop', 'mobile'].forEach((m, idx) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'tool-tab' + (idx === 0 ? ' active' : '');
-          b.textContent = m === 'desktop' ? 'Vista Computadora' : 'Vista Celular';
-          b.addEventListener('click', () => {
-            vpRow.querySelectorAll('button').forEach((x) => x.classList.remove('active'));
-            b.classList.add('active');
-            renderPreview(m);
-          });
-          vpRow.appendChild(b);
-        });
-        renderPreview('desktop');
-
-        const ctaRow = document.createElement('div');
-        ctaRow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;';
-        const simBtn = document.createElement('button');
-        simBtn.type = 'button';
-        simBtn.className = 'btn btn-primary';
-        simBtn.textContent = 'Quiero algo similar';
-        simBtn.addEventListener('click', () => {
-          closeModal();
-          EDTECH.prefillContact(proj.serviceName, `Quiero un proyecto similar a "${proj.name}".`);
-        });
-        const waBtn = document.createElement('a');
-        waBtn.className = 'btn btn-ghost';
-        waBtn.target = '_blank';
-        waBtn.rel = 'noopener';
-        waBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hola ED TECH, vi el proyecto "${proj.name}" en su web y quiero algo similar.`)}`;
-        waBtn.textContent = 'Cotizar por WhatsApp';
-        waBtn.addEventListener('click', () => Analytics && Analytics.track('whatsapp_click', { source: proj.id }));
-
-        ctaRow.append(simBtn, waBtn);
-        box.append(k, h2, desc, vpRow, frame, ctaRow);
       });
     }
 

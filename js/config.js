@@ -100,44 +100,44 @@
   ];
 
   /**
-   * Portafolio de Proyectos (priorizando mockup visual; demostraciones conceptuales identificadas)
+   * Portafolio de Proyectos — Agrega en "url" el enlace real de cada proyecto publicado.
    */
   EDTECH.PROJECTS = [
     {
       id: 'storeclick',
       name: 'StoreClick',
-      category: 'Desarrollo Web · Demostración conceptual',
+      category: 'Desarrollo Web · E-Commerce',
       filterKey: 'web',
       serviceName: 'Desarrollo Web',
       theme: 'cyan',
+      // CONFIGURAR: Reemplaza con la URL real de este proyecto (ej. 'https://storeclick.pe')
+      url: '',
       description: 'Plataforma de tienda virtual y catálogo ligero orientada a cerrar ventas directamente por WhatsApp desde el celular.',
-      stack: ['E-Commerce', 'Mobile-First', 'Checkout WhatsApp'],
-      previewTitle: 'Catálogo interactivo + Pedido directo',
-      previewBlocks: ['Vitrina de productos filtrable', 'Carrito rápido en 1 clic', 'Resumen automático a WhatsApp']
+      stack: ['E-Commerce', 'Mobile-First', 'Checkout WhatsApp']
     },
     {
       id: 'brand-system',
       name: 'Brand System',
-      category: 'Diseño Gráfico y Marca · Demostración conceptual',
+      category: 'Diseño Gráfico y Marca',
       filterKey: 'marca',
       serviceName: 'Diseño Gráfico y Marca',
       theme: 'violet',
+      // CONFIGURAR: Reemplaza con la URL real de este portafolio/caso (ej. 'https://behance.net/...')
+      url: '',
       description: 'Sistema integral de identidad corporativa, logotipo, paleta de colores y piezas publicitarias para marcas en crecimiento.',
-      stack: ['Branding', 'Identidad Visual', 'Kit Digital'],
-      previewTitle: 'Sistema visual adaptable',
-      previewBlocks: ['Logotipo principal y variantes', 'Guía cromática y tipográfica', 'Plantillas comerciales y redes']
+      stack: ['Branding', 'Identidad Visual', 'Kit Digital']
     },
     {
       id: 'smart-network',
       name: 'Smart Network',
-      category: 'Redes y Conectividad · Demostración conceptual',
+      category: 'Redes y Conectividad',
       filterKey: 'redes',
       serviceName: 'Redes y Conectividad',
       theme: 'blue',
+      // CONFIGURAR: Reemplaza con la URL real del caso técnico o ficha si aplica
+      url: '',
       description: 'Arquitectura de red empresarial segura con cobertura Wi-Fi optimizada, red de invitados aislada y cableado estructurado.',
-      stack: ['Cableado Cat6', 'Access Points', 'Segmentación Segura'],
-      previewTitle: 'Conectividad empresarial estable',
-      previewBlocks: ['Cobertura Wi-Fi sin zonas muertas', 'Red interna separada de invitados', 'Documentación de puntos de red']
+      stack: ['Cableado Cat6', 'Access Points', 'Segmentación Segura']
     },
     {
       id: 'edtech-ai-web',
@@ -146,10 +146,9 @@
       filterKey: 'web',
       serviceName: 'Desarrollo Web',
       theme: 'emerald',
-      description: 'Esta misma plataforma web: arquitectura minimalista de alta velocidad con animaciones en Canvas, diseño responsive y asistente comercial con Gemini AI.',
-      stack: ['UI/UX Futurista', 'Canvas FX', 'Gemini AI Backend'],
-      previewTitle: 'Vitrina comercial interactiva',
-      previewBlocks: ['Topología IT animada en tiempo real', 'Asesor virtual con contexto comercial', 'Conversión directa a WhatsApp']
+      url: 'https://edtech.pe/',
+      description: 'Plataforma web de alta velocidad con animaciones en Canvas, diseño responsive y asesor comercial conectado a Gemini AI.',
+      stack: ['UI/UX Corporativo', 'Canvas FX', 'Gemini AI Backend']
     }
   ];
 })(window);
