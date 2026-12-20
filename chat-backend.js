@@ -76,7 +76,9 @@ function rateLimit(maxReqs, windowMs) {
   };
 }
 
-/* ── Asesor Comercial IA con Gemini (gemini-4-hydrogen) ── */
+/* ── Asesor Comercial IA con Gemini (fallback automático ante picos de demanda) ── */
+const CHAT_MODELS = ['gemini-3.5-flash-lite', 'gemini-4-hydrogen', 'gemini-3.1-flash-lite'];
+
 const COMMERCIAL_PROMPT = `Eres el asesor virtual comercial de ED TECH, empresa peruana de servicios tecnológicos IT y desarrollo digital (Lima, Perú).
 
 Tu objetivo:
@@ -89,10 +91,10 @@ Tu objetivo:
 Reglas estrictas:
 - Identifícate como asistente virtual de ED TECH; nunca finjas ser persona humana.
 - NUNCA inventes precios fijos, descuentos, plazos garantizados, clientes ficticios ni capacidades no confirmadas.
-- Si no tienes un dato específico o el cliente solicita presupuesto formal, indícalo con honestidad y ofrece usar el Cotizador Comercial o derivarlo a un asesor por WhatsApp.`;
+- Si no tienes un dato específico o el cliente solicita presupuesto formal, indícalo con honestidad y ofrece usar el formulario de contacto o derivarlo a un asesor por WhatsApp.`;
 
 app.post('/api/chat', rateLimit(20, 60000), async (req, res) => {
-  const { message, previous_interaction_id, visitorContext, servicesSummary } = req.body || {};
+  const { message, previous_interaction_id, previous_model, history, visitorContext, servicesSummary } = req.body || {};
   if (!message || typeof message !== 'string' || !message.trim()) {
     return res.status(400).json({ error: 'El mensaje no puede estar vacío.' });
   }
@@ -114,20 +116,46 @@ app.post('/api/chat', rateLimit(20, 60000), async (req, res) => {
       Array.isArray(servicesSummary) ? `Servicios disponibles:\n${servicesSummary.slice(0, 10).join('\n')}` : ''
     ].filter(Boolean).join('\n\n');
 
-    const interaction = await client.interactions.create({
-      model: 'gemini-4-hydrogen',
-      system_instruction: `${COMMERCIAL_PROMPT}\n\n${ctxBlock}`,
-      input: message.trim(),
-      ...(previous_interaction_id ? { previous_interaction_id } : {})
-    });
+    const recentHistory = Array.isArray(history)
+      ? history
+          .slice(-6)
+          .map((m) => `${m?.type === 'user' ? 'Visitante' : 'Asesor'}: ${String(m?.text || '').slice(0, 220)}`)
+          .join('\n')
+      : '';
 
-    res.json({
-      reply: interaction.output_text || '¿Me cuentas un poco más sobre tu negocio para recomendarte la mejor solución?',
-      interaction_id: interaction.id
-    });
+    let lastErr = null;
+    for (const model of CHAT_MODELS) {
+      const canChain = previous_interaction_id && (!previous_model || previous_model === model);
+      const inputText = !canChain && recentHistory
+        ? `Contexto previo de la conversación:\n${recentHistory}\n\nConsulta actual del visitante: ${message.trim()}`
+        : message.trim();
+
+      try {
+        const interaction = await client.interactions.create(
+          {
+            model,
+            system_instruction: `${COMMERCIAL_PROMPT}\n\n${ctxBlock}`,
+            input: inputText,
+            ...(canChain ? { previous_interaction_id } : {})
+          },
+          { timeout_ms: 9000, maxRetries: 0 }
+        );
+
+        return res.json({
+          reply: interaction.output_text || '¿Me cuentas un poco más sobre tu negocio para recomendarte la mejor solución?',
+          interaction_id: interaction.id,
+          model
+        });
+      } catch (err) {
+        lastErr = err;
+        console.warn(`[ED TECH Chat] Modelo ${model} no disponible (${err?.status || err?.message || 'error'}), intentando respaldo...`);
+      }
+    }
+
+    throw lastErr || new Error('Sin modelos disponibles');
   } catch (err) {
     console.error('[ED TECH Chat] Error Gemini:', err?.message || err);
-    res.status(500).json({ error: 'Error al consultar el asistente IA.' });
+    res.status(502).json({ error: 'Error al consultar el asistente IA.' });
   }
 });
 

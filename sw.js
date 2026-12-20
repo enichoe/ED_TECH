@@ -1,7 +1,7 @@
 /**
  * ED TECH Service Worker (PWA ligero)
  */
-const CACHE_NAME = 'edtech-minimal-v6.1';
+const CACHE_NAME = 'edtech-minimal-v6.2';
 const SHELL_ASSETS = [
   './',
   './index.html',

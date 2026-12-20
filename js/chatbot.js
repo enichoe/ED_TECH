@@ -22,6 +22,8 @@
     const resetBtn = document.getElementById('chatReset');
     const closeBtn = document.getElementById('chatClose');
     const aiStatus = document.getElementById('chatAiStatus');
+    const aiStatusText = document.getElementById('chatAiStatusText');
+    const modeLabel = document.getElementById('chatModeLabel');
     if (!launcher || !chatWindow || !chatBody || !chatForm) return;
 
     const iconOpen = launcher.querySelector('.chat-icon-open');
@@ -30,7 +32,9 @@
     let isOpen = false;
     let isWaiting = false;
     let previousInteractionId = null;
-    let useLocalFallback = global.location.protocol === 'file:';
+    let previousModel = null;
+    const isFileMode = global.location.protocol === 'file:';
+    let useLocalFallback = isFileMode;
     let visitorContext = 'Web comercial ED TECH';
     let memory = [];
 
@@ -119,14 +123,53 @@
       memory.forEach((m) => addMessage(m.text, m.type, false, m.action || null));
     }
 
+    function setStatusBanner(msg) {
+      if (!aiStatus) return;
+      if (!msg) {
+        aiStatus.hidden = true;
+        return;
+      }
+      if (aiStatusText) aiStatusText.textContent = msg;
+      aiStatus.hidden = false;
+    }
+
+    async function checkBackendHealth() {
+      if (isFileMode) {
+        setStatusBanner('Modo local: abre la web en http://localhost:3000 para activar Gemini AI.');
+        return;
+      }
+      try {
+        const res = await fetch(`${CONFIG.apiBaseUrl}/health`, { signal: AbortSignal.timeout(4000) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data.ai_configured) {
+          useLocalFallback = false;
+          setStatusBanner('');
+          if (modeLabel) {
+            modeLabel.textContent = '';
+            const dot = document.createElement('i');
+            dot.className = 'online-dot';
+            dot.setAttribute('aria-hidden', 'true');
+            modeLabel.append(dot, document.createTextNode(' En línea · Asesor IA activo'));
+          }
+        } else {
+          useLocalFallback = true;
+          setStatusBanner('Falta configurar GEMINI_API_KEY en el servidor.');
+        }
+      } catch {
+        useLocalFallback = true;
+        setStatusBanner('Backend no detectado en este puerto (inicia con npm start).');
+      }
+    }
+
     function toggleChat() {
       isOpen = !isOpen;
       chatWindow.classList.toggle('open', isOpen);
       launcher.setAttribute('aria-expanded', String(isOpen));
       if (iconOpen) iconOpen.hidden = isOpen;
       if (iconClose) iconClose.hidden = !isOpen;
-      if (aiStatus) aiStatus.hidden = !useLocalFallback;
       if (isOpen) {
+        checkBackendHealth();
         if (Analytics) Analytics.track('chat_open', { context: visitorContext });
         chatInput.focus();
         chatBody.scrollTop = chatBody.scrollHeight;
@@ -146,6 +189,7 @@
     resetBtn.addEventListener('click', () => {
       memory = [];
       previousInteractionId = null;
+      previousModel = null;
       global.sessionStorage.removeItem('ed-chat-minimal-v6');
       chatBody.textContent = '';
       addMessage('¡Hola! Soy el asesor virtual de ED TECH. ¿En cuál de nuestros servicios te gustaría asesoría hoy?');
@@ -223,14 +267,17 @@
         body: JSON.stringify({
           message,
           previous_interaction_id: previousInteractionId,
+          previous_model: previousModel,
+          history: memory.slice(-6).map((m) => ({ type: m.type, text: m.text })),
           visitorContext,
           servicesSummary: (EDTECH.SERVICES || []).map((s) => `${s.title}: ${s.subtitle}`)
         }),
-        signal: AbortSignal.timeout(12000)
+        signal: AbortSignal.timeout(24000)
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       if (data.interaction_id) previousInteractionId = data.interaction_id;
+      if (data.model) previousModel = data.model;
       return data.reply;
     }
 
@@ -256,10 +303,11 @@
         } else {
           try {
             replyText = await callBackend(clean);
+            setStatusBanner('');
             if (/whatsapp|wa\.me|asesor/i.test(replyText)) action = buildWhatsAppAction(clean);
-          } catch {
-            useLocalFallback = true;
-            if (aiStatus) aiStatus.hidden = false;
+          } catch (err) {
+            console.warn('[ED TECH Chat] Fallback temporal:', err?.message || err);
+            setStatusBanner('Respuesta de respaldo temporal (reintentará Gemini AI en tu próximo mensaje).');
             await new Promise((r) => setTimeout(r, 360));
             const res = localAdvisorReply(clean);
             replyText = res.text;
