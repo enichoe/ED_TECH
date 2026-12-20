@@ -1,7 +1,12 @@
 /**
- * ED TECH Service Worker (PWA ligero)
+ * ============================================================================
+ * ED TECH — Service Worker (sw.js)
+ * ============================================================================
+ * Cachea los recursos estáticos para mejorar la velocidad de carga y dar
+ * soporte PWA ligero. Nunca cachea llamadas dinámicas a /api/.
+ * ============================================================================
  */
-const CACHE_NAME = 'edtech-minimal-v6.3';
+const CACHE_NAME = 'edtech-minimal-v7.0';
 const SHELL_ASSETS = [
   './',
   './index.html',

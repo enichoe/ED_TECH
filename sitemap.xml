@@ -1,33 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- CONFIGURAR: Reemplaza https://edtech.pe por tu dominio real -->
   <url>
-    <loc>https://edtech.pe/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://edtech-eight-theta.vercel.app/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://edtech.pe/#servicios</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://edtech-eight-theta.vercel.app/#servicios</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://edtech.pe/#portafolio</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://edtech-eight-theta.vercel.app/#metodologia</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://edtech.pe/#nosotros</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://edtech-eight-theta.vercel.app/#nosotros</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://edtech.pe/#contacto</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://edtech-eight-theta.vercel.app/#contacto</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

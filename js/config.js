@@ -1,26 +1,33 @@
 /**
- * ED TECH — Configuración Comercial Minimalista (4 Servicios + Portafolio Visual)
- * Edita los valores marcados con "CONFIGURAR" con tus datos reales.
+ * ============================================================================
+ * ED TECH — Configuración Central del Sitio (js/config.js)
+ * ============================================================================
+ * Aquí se concentran los datos editables del negocio:
+ *  1. EDTECH.CONFIG   -> Teléfono WhatsApp, correo, ubicación, analítica y API.
+ *  2. EDTECH.SERVICES -> Los 4 servicios principales mostrados en tarjetas.
+ *  3. EDTECH.PROJECTS -> Portafolio de proyectos (comentado en index.html por ahora).
+ * ============================================================================
  */
 (function (global) {
   'use strict';
 
   const EDTECH = (global.EDTECH = global.EDTECH || {});
 
+  /**
+   * Datos generales de contacto, redes sociales y tracking.
+   */
   EDTECH.CONFIG = {
     companyName: 'ED TECH',
     location: 'Lima, Perú',
     hours: 'Lun – Sáb | 8:00 – 20:00',
-    // CONFIGURAR: Reemplaza con tu correo, WhatsApp y redes reales
     email: 'enichoe@gmail.com',
     whatsappNumber: '51972498691',
-    whatsappDisplay: '+51 972498691',
+    whatsappDisplay: '+51 972 498 691',
     apiBaseUrl: '/api',
     socials: {
       linkedin: '',
       facebook: '',
-      instagram: '',
-      youtube: ''
+      instagram: ''
     },
     tracking: {
       ga4Id: '',
@@ -30,7 +37,8 @@
   };
 
   /**
-   * 4 Categorías Principales de Servicios (exactas según solicitud)
+   * Catálogo de los 4 servicios principales.
+   * Cada objeto genera automáticamente una tarjeta en la sección #servicios.
    */
   EDTECH.SERVICES = [
     {
@@ -68,7 +76,7 @@
     {
       id: 'redes-conectividad',
       title: 'Redes y Conectividad',
-      image: 'assets/srv-redes.jpg',
+      image: 'assets/srv-redes.jpeg',
       tag: 'Oficinas · Locales · Hogares',
       summary: 'Conectamos tu empresa con infraestructura eficiente, señal Wi-Fi estable y comunicaciones seguras.',
       subtitle: 'Instalación de redes, cableado estructurado, optimización Wi-Fi y configuración de equipos.',
@@ -100,18 +108,17 @@
   ];
 
   /**
-   * Portafolio de Proyectos — Agrega en "url" el enlace real de cada proyecto publicado.
+   * Lista de proyectos (actualmente comentada en index.html y js/main.js).
+   * Cuando reactives el portafolio, coloca aquí la URL real de cada proyecto en "url".
    */
   EDTECH.PROJECTS = [
     {
       id: 'storeclick',
       name: 'StoreClick',
       category: 'Desarrollo Web · E-Commerce',
-      filterKey: 'web',
       serviceName: 'Desarrollo Web',
       theme: 'cyan',
-      // CONFIGURAR: Reemplaza con la URL real de este proyecto (ej. 'https://storeclick.pe')
-      url: '',
+      url: '', // Pega aquí tu enlace real (ej. 'https://storeclick.pe')
       description: 'Plataforma de tienda virtual y catálogo ligero orientada a cerrar ventas directamente por WhatsApp desde el celular.',
       stack: ['E-Commerce', 'Mobile-First', 'Checkout WhatsApp']
     },
@@ -119,11 +126,9 @@
       id: 'brand-system',
       name: 'Brand System',
       category: 'Diseño Gráfico y Marca',
-      filterKey: 'marca',
       serviceName: 'Diseño Gráfico y Marca',
       theme: 'violet',
-      // CONFIGURAR: Reemplaza con la URL real de este portafolio/caso (ej. 'https://behance.net/...')
-      url: '',
+      url: '', // Pega aquí tu enlace real
       description: 'Sistema integral de identidad corporativa, logotipo, paleta de colores y piezas publicitarias para marcas en crecimiento.',
       stack: ['Branding', 'Identidad Visual', 'Kit Digital']
     },
@@ -131,11 +136,9 @@
       id: 'smart-network',
       name: 'Smart Network',
       category: 'Redes y Conectividad',
-      filterKey: 'redes',
       serviceName: 'Redes y Conectividad',
       theme: 'blue',
-      // CONFIGURAR: Reemplaza con la URL real del caso técnico o ficha si aplica
-      url: '',
+      url: '', // Pega aquí tu enlace real
       description: 'Arquitectura de red empresarial segura con cobertura Wi-Fi optimizada, red de invitados aislada y cableado estructurado.',
       stack: ['Cableado Cat6', 'Access Points', 'Segmentación Segura']
     },
@@ -143,10 +146,9 @@
       id: 'edtech-ai-web',
       name: 'ED TECH Web + Asesor IA',
       category: 'Desarrollo Web & IA · Proyecto activo',
-      filterKey: 'web',
       serviceName: 'Desarrollo Web',
       theme: 'emerald',
-      url: 'https://edtech.pe/',
+      url: 'https://edtech-eight-theta.vercel.app/',
       description: 'Plataforma web de alta velocidad con animaciones en Canvas, diseño responsive y asesor comercial conectado a Gemini AI.',
       stack: ['UI/UX Corporativo', 'Canvas FX', 'Gemini AI Backend']
     }

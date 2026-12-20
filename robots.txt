@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /chat-backend.js
+Disallow: /api/
 Disallow: /data/
 
-# CONFIGURAR: Reemplaza con tu dominio real antes de publicar
-Sitemap: https://edtech.pe/sitemap.xml
+Sitemap: https://edtech-eight-theta.vercel.app/sitemap.xml

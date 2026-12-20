@@ -1,9 +1,14 @@
 /**
- * ED TECH — Efectos Visuales IT, Topología de Red, Terminal Animada y Halo de Puntero
- * ----------------------------------------------------------------------------------
- * - Mantiene el cursor nativo accesible (no lo oculta).
- * - Pausa animaciones en pestaña oculta o fuera de pantalla.
- * - Respeta prefers-reduced-motion.
+ * ============================================================================
+ * ED TECH — Efectos Visuales del Hero y Fondo (js/hero-fx.js)
+ * ============================================================================
+ * Incluye:
+ *  1. initNetworkTopology()  -> Mapa de nodos IT animado en #netCanvas.
+ *  2. initTerminal()         -> Consola simulada en #termBody.
+ *  3. initAmbientParticles() -> Partículas sutiles en #particlesCanvas.
+ *  4. initPointerHalo()      -> Halo interactivo discreto en escritorio.
+ * Pausa automáticamente las animaciones cuando la pestaña está oculta.
+ * ============================================================================
  */
 (function (global) {
   'use strict';
@@ -12,7 +17,9 @@
   const prefersReduced = global.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouch = global.matchMedia('(pointer: coarse)').matches;
 
-  /* ── 1. Topología IT animada en #netCanvas ── */
+  /**
+   * 1. Dibuja y anima la topología de red IT en el canvas del Hero (#netCanvas).
+   */
   function initNetworkTopology() {
     const canvas = document.getElementById('netCanvas');
     if (!canvas) return;
@@ -20,18 +27,17 @@
     let w = 0, h = 0, raf = null, visible = true;
     const mouse = { x: -999, y: -999 };
 
+    // Nodos principales de infraestructura IT (coordenadas relativas 0..1)
     const nodes = [
-      { id: 'FW',  label: 'FIREWALL',   rx: 0.50, ry: 0.16, color: '#8b5cf6' },
-      { id: 'RTR', label: 'CORE ROUTER',rx: 0.50, ry: 0.40, color: '#00e5ff' },
-      { id: 'SRV', label: 'SERVER',     rx: 0.20, ry: 0.34, color: '#22d3ee' },
-      { id: 'CLD', label: 'CLOUD/WEB',  rx: 0.80, ry: 0.34, color: '#38bdf8' },
-      { id: 'AI',  label: 'AI ENGINE',  rx: 0.24, ry: 0.58, color: '#a78bfa' },
-      { id: 'WKS', label: 'ENDPOINTS',  rx: 0.76, ry: 0.58, color: '#34d399' }
+      { id: 'FW',  label: 'FIREWALL',    rx: 0.50, ry: 0.16, color: '#8b5cf6' },
+      { id: 'RTR', label: 'CORE ROUTER', rx: 0.50, ry: 0.40, color: '#00e5ff' },
+      { id: 'SRV', label: 'SERVER',      rx: 0.20, ry: 0.34, color: '#22d3ee' },
+      { id: 'CLD', label: 'CLOUD/WEB',   rx: 0.80, ry: 0.34, color: '#38bdf8' },
+      { id: 'AI',  label: 'AI ENGINE',   rx: 0.24, ry: 0.58, color: '#a78bfa' },
+      { id: 'WKS', label: 'ENDPOINTS',   rx: 0.76, ry: 0.58, color: '#34d399' }
     ];
 
-    const edges = [
-      [0, 1], [1, 2], [1, 3], [1, 4], [1, 5], [2, 4], [3, 5]
-    ];
+    const edges = [[0, 1], [1, 2], [1, 3], [1, 4], [1, 5], [2, 4], [3, 5]];
 
     const packets = edges.map((e, i) => ({
       edge: e,
@@ -40,6 +46,7 @@
       dir: i % 2 === 0 ? 1 : -1
     }));
 
+    /** Ajusta la resolución del canvas al tamaño del contenedor y DPR de pantalla. */
     function resize() {
       const rect = canvas.parentElement.getBoundingClientRect();
       const dpr = Math.min(global.devicePixelRatio || 1, 2);
@@ -56,15 +63,17 @@
       mouse.y = e.clientY - r.top;
     });
     canvas.parentElement.addEventListener('mouseleave', () => {
-      mouse.x = -999; mouse.y = -999;
+      mouse.x = -999;
+      mouse.y = -999;
     });
 
     let pulseAngle = 0;
 
+    /** Renderiza un cuadro de la animación de red y paquetes de datos. */
     function drawFrame() {
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle circuit grid
+      // Cuadrícula técnica de fondo
       ctx.strokeStyle = 'rgba(0, 229, 255, 0.04)';
       ctx.lineWidth = 1;
       for (let x = 24; x < w; x += 36) {
@@ -74,7 +83,7 @@
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       }
 
-      // Radar ring around Core Router
+      // Anillo radar alrededor del Core Router
       const core = nodes[1];
       const cx = core.rx * w;
       const cy = core.ry * h;
@@ -87,7 +96,7 @@
         ctx.stroke();
       }
 
-      // Draw edges
+      // Enlaces entre nodos
       edges.forEach(([aIdx, bIdx]) => {
         const a = nodes[aIdx], b = nodes[bIdx];
         const ax = a.rx * w, ay = a.ry * h;
@@ -103,7 +112,7 @@
         ctx.stroke();
       });
 
-      // Animate data packets
+      // Paquetes viajando por las conexiones
       if (!prefersReduced) {
         packets.forEach((p) => {
           p.t += p.speed * p.dir;
@@ -123,12 +132,11 @@
         });
       }
 
-      // Draw nodes
+      // Nodos y etiquetas
       nodes.forEach((n) => {
         const nx = n.rx * w;
         const ny = n.ry * h;
-        const dist = Math.hypot(mouse.x - nx, mouse.y - ny);
-        const near = dist < 75;
+        const near = Math.hypot(mouse.x - nx, mouse.y - ny) < 75;
         const r = near ? 18 : 14;
 
         ctx.beginPath();
@@ -177,7 +185,9 @@
     global.addEventListener('resize', resize, { passive: true });
   }
 
-  /* ── 2. Terminal visual animada en #termBody ── */
+  /**
+   * 2. Simula líneas de estado técnico en la terminal del Hero (#termBody).
+   */
   function initTerminal() {
     const termBody = document.getElementById('termBody');
     if (!termBody) return;
@@ -185,34 +195,28 @@
     const scriptLines = [
       { cls: 'term-prompt', text: '$ edtech-cli status --lima' },
       { cls: 'term-ok',     text: '[OK] Soporte Remoto & Presencial: Disponible' },
-      { cls: '',            text: '-> Módulos activos: Tickets · Cotizador · Portal' },
+      { cls: '',            text: '-> Servicios: Web · Soporte IT · Redes · Marca' },
       { cls: 'term-ok',     text: '[OK] Cifrado TLS / Validación OWASP activa' },
-      { cls: 'term-warn',   text: '[AI] Asistente Virtual IT listo para ayudarte' }
+      { cls: 'term-warn',   text: '[AI] Asesor Virtual IT listo para ayudarte' }
     ];
 
-    function renderAll() {
-      termBody.textContent = '';
-      scriptLines.forEach((item) => {
-        const div = document.createElement('div');
-        div.className = `term-line ${item.cls}`;
-        div.textContent = item.text;
-        termBody.appendChild(div);
-      });
+    function appendLine(item) {
+      const div = document.createElement('div');
+      div.className = `term-line ${item.cls}`;
+      div.textContent = item.text;
+      termBody.appendChild(div);
     }
 
     if (prefersReduced) {
-      renderAll();
+      termBody.textContent = '';
+      scriptLines.forEach(appendLine);
       return;
     }
 
     let idx = 0;
     function pushNext() {
       if (idx === 0) termBody.textContent = '';
-      const item = scriptLines[idx];
-      const div = document.createElement('div');
-      div.className = `term-line ${item.cls}`;
-      div.textContent = item.text;
-      termBody.appendChild(div);
+      appendLine(scriptLines[idx]);
       termBody.scrollTop = termBody.scrollHeight;
       idx = (idx + 1) % scriptLines.length;
       setTimeout(pushNext, idx === 0 ? 3400 : 1100);
@@ -220,7 +224,9 @@
     pushNext();
   }
 
-  /* ── 3. Partículas ambientales ── */
+  /**
+   * 3. Anima partículas sutiles conectadas en el fondo (#particlesCanvas).
+   */
   function initAmbientParticles() {
     const canvas = document.getElementById('particlesCanvas');
     if (!canvas || prefersReduced) return;
@@ -247,9 +253,11 @@
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.x += p.vx; p.y += p.vy;
+        p.x += p.vx;
+        p.y += p.vy;
         if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
         if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -280,7 +288,9 @@
     global.addEventListener('resize', resize, { passive: true });
   }
 
-  /* ── 4. Halo de puntero holográfico (sin ocultar el cursor nativo) ── */
+  /**
+   * 4. Dibuja un halo discreto alrededor del cursor en escritorio (no oculta el puntero).
+   */
   function initPointerHalo() {
     if (prefersReduced || isTouch) return;
 
@@ -305,7 +315,7 @@
     global.addEventListener('mousemove', (e) => {
       target.x = e.clientX;
       target.y = e.clientY;
-      hoveringInteractive = !!e.target.closest('a, button, input, select, textarea, .service-card, .portfolio-item');
+      hoveringInteractive = !!e.target.closest('a, button, input, select, textarea, .srv-visual-card, .method-card, .portfolio-card');
       trail.push({ x: e.clientX, y: e.clientY, life: 1 });
       if (trail.length > 14) trail.shift();
     }, { passive: true });
@@ -318,7 +328,6 @@
       pos.x += (target.x - pos.x) * 0.22;
       pos.y += (target.y - pos.y) * 0.22;
 
-      // Estela de energía
       for (let i = trail.length - 1; i >= 0; i--) {
         const pt = trail[i];
         pt.life -= 0.08;
@@ -332,7 +341,6 @@
         ctx.fill();
       }
 
-      // Halo exterior
       if (pos.x > 0 && pos.y > 0) {
         const baseR = hoveringInteractive ? 22 : 14;
         const r = baseR + clickPulse * 14;
@@ -342,7 +350,6 @@
         ctx.lineWidth = hoveringInteractive ? 1.6 : 1;
         ctx.stroke();
 
-        // Resplandor ambiental sutil bajo el puntero
         const glow = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, 65);
         glow.addColorStop(0, 'rgba(0, 229, 255, 0.06)');
         glow.addColorStop(1, 'rgba(0, 229, 255, 0)');
@@ -361,6 +368,7 @@
     global.addEventListener('resize', resize, { passive: true });
   }
 
+  /** Punto de entrada llamado desde js/main.js al cargar el DOM. */
   EDTECH.initHeroFX = function () {
     initNetworkTopology();
     initTerminal();

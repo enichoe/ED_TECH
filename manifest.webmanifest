@@ -1,7 +1,7 @@
 {
-  "name": "ED TECH | Plataforma Integral de Servicios IT",
+  "name": "ED TECH | Tecnología que impulsa tu negocio",
   "short_name": "ED TECH",
-  "description": "Soporte técnico, redes, desarrollo web, automatización con IA, tickets, cotizador y herramientas IT gratuitas en Lima, Perú.",
+  "description": "Desarrollo web, soporte técnico IT, redes Wi-Fi y diseño gráfico de marca en Lima, Perú.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#030a1d",

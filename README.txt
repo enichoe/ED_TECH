@@ -1,20 +1,27 @@
-ED TECH — Web Comercial Minimalista (v6.0)
-==========================================
+ED TECH — Web Comercial Limpia y Lista para Vercel
+==================================================
 
-Estructura activa:
-- index.html             -> Inicio, 4 Servicios, Proyectos, Nosotros, Contacto y Chatbot
-- styles.css             -> Diseño minimalista oscuro/claro, tarjetas visuales y mockups
+Estructura activa del proyecto:
+- index.html             -> Página principal (Hero, Servicios, Metodología, Nosotros, Contacto y Chatbot)
+- styles.css             -> Estilos limpios y comentados por sección
 - js/
-  ├── config.js          -> Datos de contacto, 4 servicios y portafolio de proyectos
-  ├── analytics.js       -> Medición de conversiones (WhatsApp, cotizaciones, formularios, proyectos)
-  ├── hero-fx.js         -> Topología IT (#netCanvas), terminal (#termBody), partículas y halo de puntero
-  ├── chatbot.js         -> Asesor comercial integrado (4 servicios, proyectos y WhatsApp)
-  └── main.js            -> Orquestador principal, modales limpios, formulario breve y PWA
-- assets/                -> Logotipo + visuales generados (srv-web, srv-soporte, srv-redes, srv-diseno, about-studio)
-- chat-backend.js        -> Backend seguro Express + Gemini AI (/api/chat)
-- package.json / .env.example / robots.txt / sitemap.xml / manifest.webmanifest / sw.js
+  ├── config.js          -> Datos de contacto, 4 servicios y lista de proyectos
+  ├── analytics.js       -> Registro ligero de eventos de conversión
+  ├── hero-fx.js         -> Animación de red IT (#netCanvas), terminal y partículas
+  ├── chatbot.js         -> Asesor comercial integrado con Gemini AI y respaldo local
+  └── main.js            -> Orquestador principal, modales, formulario y PWA
+- assets/                -> Logotipo y fotografías de servicios y equipo
+- chat-backend.js        -> Backend seguro Express + Gemini AI (/api/chat y /api/health)
+- api/index.js           -> Adaptador Serverless para Vercel
+- vercel.json            -> Enrutamiento /api/* hacia Serverless
+- sw.js / manifest.webmanifest / robots.txt / sitemap.xml / package.json
 
-Configuración antes de publicar:
-1. Reemplaza "51999999999", "contacto@edtech.pe" y "https://edtech.pe" con tus datos reales.
-2. Para activar Gemini AI en el chatbot, copia .env.example a .env, agrega tu GEMINI_API_KEY y ejecuta `npm install` + `npm start`.
-3. Archivos heredados no cargados en index.html (script.js, js/store.js, js/tickets-portal.js, js/admin.js, js/herramientas.js, js/demos-portfolio.js, js/cotizador.js, js/pdf-gen.js) permanecen en disco hasta que autorices eliminarlos.
+Cómo ejecutar en local:
+1. Configura tu clave GEMINI_API_KEY en el archivo .env
+2. Ejecuta: npm install && npm start
+3. Abre http://localhost:3000
+
+Cómo reactivar el Portafolio más adelante:
+1. En js/config.js -> EDTECH.PROJECTS, coloca las URLs reales de tus proyectos.
+2. En index.html -> descomenta el enlace #portafolio (nav y footer) y la sección <section id="portafolio">.
+3. En js/main.js -> descomenta PROJECTS en la cabecera y el bloque "5. Portafolio de Proyectos".
