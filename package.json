@@ -1,0 +1,19 @@
+{
+  "name": "ed-tech-web-platform",
+  "version": "4.0.0",
+  "description": "ED TECH - Plataforma Integral de Servicios IT, Soporte, Tickets, Cotizador y Asistente IA",
+  "main": "chat-backend.js",
+  "scripts": {
+    "start": "node chat-backend.js",
+    "dev": "node --watch chat-backend.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@google/genai": "^3.8.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0"
+  }
+}

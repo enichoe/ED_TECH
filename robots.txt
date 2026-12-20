@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /chat-backend.js
+Disallow: /data/
+
+# CONFIGURAR: Reemplaza con tu dominio real antes de publicar
+Sitemap: https://edtech.pe/sitemap.xml
